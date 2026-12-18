@@ -1,55 +1,20 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-theme="dark">
+<html lang="zh-Hant" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>聖誕佳音獻一城 | 香港聖公會靈風堂</title>
 
-  <!-- Google Fonts: Noto Serif TC, Noto Sans TC, Cormorant Garamond, Great Vibes -->
+  <!-- Google Fonts: Noto Serif TC, Noto Sans TC, Playfair Display, Cormorant Garamond, Great Vibes -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
 
   <style>
     /* ==========================================================================
-       Theme Variables & Design Tokens
-       Default: Candlelight Dark Mode
-       Toggle: Warm Parchment Light Mode
+       Theme Variables & Design Tokens (Warm Parchment Day Mode Only)
        ========================================================================== */
     :root {
-      --bg-page: #0d1526;
-      --bg-page-alt: #131e36;
-      --bg-surface: rgba(19, 30, 54, 0.9);
-      --bg-nav: rgba(13, 21, 38, 0.94);
-      --bg-callout: rgba(230, 193, 122, 0.09);
-      --bg-pill: rgba(247, 240, 225, 0.08);
-      --bg-pill-active: #e6c17a;
-      --text-pill-active: #0d1526;
-
-      --text-primary: #f7f0e1;
-      --text-secondary: #d8ceba;
-      --text-muted: #9da6b8;
-
-      --accent-gold: #e6c17a;
-      --accent-gold-bright: #f3d28f;
-      --accent-rose: #d66868;
-      --accent-badge-bg: rgba(214, 104, 104, 0.16);
-      --accent-badge-text: #f3d28f;
-
-      --border-subtle: rgba(230, 193, 122, 0.24);
-      --border-strong: rgba(243, 210, 143, 0.48);
-      --shadow-card: 0 14px 36px -12px rgba(0, 0, 0, 0.55);
-
-      --maze-wall: #223254;
-      --maze-path: #0a101e;
-      --maze-visited: rgba(230, 193, 122, 0.2);
-
-      --map-frame-bg: #10192b;
-      --lyric-scale: 1;
-      --lyric-base: 1.08rem;
-    }
-
-    html[data-theme="light"] {
       --bg-page: #faf5eb;
       --bg-page-alt: #f2ead8;
       --bg-surface: #fffdf8;
@@ -73,11 +38,10 @@
       --border-strong: rgba(125, 41, 41, 0.42);
       --shadow-card: 0 12px 30px -12px rgba(35, 31, 26, 0.12);
 
-      --maze-wall: #2a5943;
-      --maze-path: #f5ecdc;
-      --maze-visited: rgba(140, 94, 36, 0.18);
-
       --map-frame-bg: #f5ecdc;
+      --lyric-scale: 1;
+      --lyric-base: 1.08rem;
+      --lyric-base-en: 1.38rem;
     }
 
     /* ==========================================================================
@@ -92,7 +56,6 @@
       background-color: var(--bg-page);
       color: var(--text-primary);
       font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      transition: background-color 0.35s ease, color 0.35s ease;
     }
 
     body {
@@ -100,16 +63,10 @@
       min-height: 100vh;
       overflow-x: hidden;
       background:
-        radial-gradient(ellipse at top center, rgba(232, 196, 124, 0.08) 0%, transparent 55%),
+        radial-gradient(ellipse at top center, rgba(140, 98, 35, 0.07) 0%, transparent 55%),
         var(--bg-page);
       color: var(--text-primary);
       -webkit-font-smoothing: antialiased;
-    }
-
-    html[data-theme="light"] body {
-      background:
-        radial-gradient(ellipse at top center, rgba(140, 98, 35, 0.07) 0%, transparent 55%),
-        var(--bg-page);
     }
 
     .font-display {
@@ -132,6 +89,13 @@
       font-size: calc(var(--lyric-base) * var(--lyric-scale));
       line-height: 1.92;
       transition: font-size 0.18s ease;
+    }
+
+    /* Larger sizing for English lyrics to balance Cormorant Garamond x-height */
+    .lyric-body.font-cormorant,
+    .lyric-body .font-cormorant {
+      font-size: calc(var(--lyric-base-en) * var(--lyric-scale));
+      line-height: 1.76;
     }
 
     .song-section {
@@ -159,14 +123,10 @@
       top: -12px;
       border-radius: 50%;
       background: var(--accent-gold);
-      opacity: 0.24;
+      opacity: 0.16;
       animation-name: snowfall;
       animation-timing-function: linear;
       animation-iteration-count: infinite;
-    }
-
-    html[data-theme="light"] .snowflake {
-      opacity: 0.16;
     }
 
     @keyframes snowfall {
@@ -281,17 +241,9 @@
 
     .tool-btn.is-on {
       background: var(--accent-gold);
-      color: #0d1526;
+      color: #faf5ea;
       border-color: var(--accent-gold);
       font-weight: 700;
-    }
-
-    html[data-theme="light"] .tool-btn.is-on {
-      color: #faf5ea;
-    }
-
-    .hidden {
-      display: none !important;
     }
 
     /* Quick-Jump Song Pills */
@@ -480,17 +432,13 @@
       height: 38px;
       border-radius: 12px;
       background: var(--accent-gold);
-      color: #0d1526;
+      color: #faf5ea;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
       font-size: 1.05rem;
       flex-shrink: 0;
-    }
-
-    html[data-theme="light"] .song-num {
-      color: #faf5ea;
     }
 
     .song-title {
@@ -500,12 +448,22 @@
       color: var(--text-primary);
     }
 
+    .song-title.font-display {
+      font-size: clamp(1.5rem, 4.4vw, 1.9rem);
+    }
+
     .song-subtitle {
       margin: 2px 0 0;
-      font-size: 0.78rem;
+      font-size: 0.88rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--accent-gold);
+    }
+
+    .song-subtitle-en {
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      text-transform: none;
     }
 
     .verse-row {
@@ -544,13 +502,17 @@
       margin-left: 4px;
     }
 
+    .chorus-tag-line {
+      margin-left: 0;
+      margin-top: 6px;
+    }
+
     .refrain-box {
       background: var(--bg-callout);
-      border: 1px solid var(--border-subtle);
-      border-left: 4px solid var(--accent-gold);
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin: 18px 0;
+      border-left: 3px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 14px 0 20px;
     }
 
     .refrain-label {
@@ -600,116 +562,10 @@
 
     .interlude-quote {
       margin: 0;
-      font-size: clamp(1.35rem, 4vw, 1.75rem);
+      font-size: clamp(1.7rem, 5.2vw, 2.35rem);
       font-style: italic;
       color: var(--accent-gold-bright);
       letter-spacing: 0.02em;
-    }
-
-    /* Maze Card */
-    .maze-toggle-btn {
-      width: 100%;
-      background: transparent;
-      border: 0;
-      color: inherit;
-      padding: 0;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      text-align: left;
-      gap: 12px;
-    }
-
-    .maze-toggle-title {
-      margin: 0;
-      font-size: 1.2rem;
-      color: var(--text-primary);
-    }
-
-    .maze-toggle-sub {
-      margin: 2px 0 0;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .maze-chevron {
-      flex-shrink: 0;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--bg-pill);
-      color: var(--accent-gold);
-    }
-
-    .maze-panel {
-      margin-top: 18px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border-subtle);
-      text-align: center;
-    }
-
-    .maze-grid {
-      display: grid;
-      grid-template-columns: repeat(9, minmax(0, 1fr));
-      gap: 2px;
-      background: var(--border-subtle);
-      padding: 5px;
-      border-radius: 14px;
-      max-width: 340px;
-      margin: 0 auto 16px;
-      touch-action: none;
-    }
-
-    .maze-cell {
-      aspect-ratio: 1 / 1;
-      border-radius: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.08rem;
-      user-select: none;
-      transition: background-color 0.18s ease;
-    }
-
-    .maze-cell.wall {
-      background: var(--maze-wall);
-    }
-
-    .maze-cell.path {
-      background: var(--maze-path);
-      cursor: pointer;
-    }
-
-    .maze-cell.visited {
-      background: var(--maze-visited);
-    }
-
-    .maze-cell.goal {
-      background: rgba(232, 196, 124, 0.24);
-      box-shadow: inset 0 0 0 1.5px var(--accent-gold);
-    }
-
-    .dpad {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .dpad-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .dpad-btn {
-      width: 48px;
-      height: 44px;
-      font-size: 1rem;
-      font-weight: 700;
-      border-radius: 12px;
     }
 
     /* Reflection Card */
@@ -719,9 +575,23 @@
 
     .reflection-quote {
       margin: 12px auto 18px;
-      max-width: 520px;
+      max-width: 560px;
       font-style: italic;
       color: var(--text-primary);
+    }
+
+    /* Outline Art Holiday Greeting */
+    .outline-greeting-wrap {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto 10px;
+    }
+
+    .outline-greeting-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
     }
 
     /* Location & Embedded Google Map */
@@ -775,9 +645,9 @@
 
     .connect-heading {
       margin: 0 0 16px;
-      font-size: 0.9rem;
+      font-size: 1.08rem;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       color: var(--accent-gold);
     }
 
@@ -794,7 +664,7 @@
       flex-direction: column;
       align-items: center;
       gap: 8px;
-      width: 96px;
+      width: 104px;
       padding: 12px 8px;
       border-radius: 16px;
       text-decoration: none;
@@ -833,7 +703,7 @@
     }
 
     .connect-label {
-      font-size: 0.8rem;
+      font-size: 0.86rem;
       font-weight: 500;
       color: var(--text-secondary);
       white-space: nowrap;
@@ -852,32 +722,6 @@
         opacity: 0.72;
         transform: scale(1.1);
       }
-    }
-
-    .maze-hint {
-      margin: 0 0 14px;
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    .maze-win-msg {
-      margin: 0 auto 14px;
-      max-width: 340px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: var(--bg-callout);
-      border: 1px solid var(--accent-gold);
-      color: var(--accent-gold-bright);
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    .maze-controls-bar {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
     }
 
     .footer-bottom {
@@ -913,17 +757,7 @@
         <div class="toolbar">
           <button id="fontDownBtn" type="button" class="tool-btn" aria-label="Decrease text size" title="縮小字體">A-</button>
           <button id="fontUpBtn" type="button" class="tool-btn" aria-label="Increase text size" title="放大字體">A+</button>
-
-          <button id="autoScrollBtn" type="button" class="tool-btn" aria-label="Toggle auto-scroll" title="自動捲動">
-            <span id="autoScrollIcon">▶</span>
-            <span id="autoScrollLabel">Auto</span>
-          </button>
-          <button id="scrollSpeedBtn" type="button" class="tool-btn hidden" aria-label="Switch auto-scroll speed" title="切換速度">慢</button>
-
           <button id="snowToggleBtn" type="button" class="tool-btn is-on" aria-label="Toggle falling snow" title="開關飄雪">❄</button>
-          <button id="themeToggleBtn" type="button" class="tool-btn" aria-label="Toggle light or dark mode" title="切換日/夜間模式">
-            <span id="themeIcon">☀️</span>
-          </button>
         </div>
       </div>
 
@@ -933,7 +767,7 @@
         <a href="#song-3" data-target="song-3" class="pill-btn">3. God Rest Ye Merry</a>
         <a href="#song-4" data-target="song-4" class="pill-btn">4. Let There Be Peace</a>
         <a href="#song-5" data-target="song-5" class="pill-btn">5. We Wish You</a>
-        <a href="#reflection-maze" data-target="reflection-maze" class="pill-btn">6. 迷宮與反思</a>
+        <a href="#reflection-maze" data-target="reflection-maze" class="pill-btn">6. 聖誕反思</a>
         <a href="#location-connect" data-target="location-connect" class="pill-btn">7. 地點與聯絡</a>
       </nav>
     </div>
@@ -965,7 +799,7 @@
         <div class="song-num">1</div>
         <div>
           <h2 class="song-title font-serif-tc">齊來崇拜歌</h2>
-          <p class="song-subtitle">O Come, All Ye Faithful</p>
+          <p class="song-subtitle song-subtitle-en">O Come, All Ye Faithful</p>
         </div>
       </div>
 
@@ -989,7 +823,8 @@
           <p class="verse-text">
             由上主的上主，光明的光明，<br />
             虛心並不嫌童貞女胎中生，<br />
-            真主的真主，是生成，非造成；<span class="chorus-tag">副歌</span>
+            真主的真主，是生成，非造成；<br />
+            <span class="chorus-tag chorus-tag-line">副歌</span>
           </p>
         </div>
 
@@ -998,7 +833,8 @@
           <p class="verse-text">
             天使結成樂隊，歡然同歌唱，<br />
             光明眾天軍，來高聲同讚揚：<br />
-            至高的處所，榮耀歸與君王；<span class="chorus-tag">副歌</span>
+            至高的處所，榮耀歸與君王；<br />
+            <span class="chorus-tag chorus-tag-line">副歌</span>
           </p>
         </div>
 
@@ -1007,7 +843,8 @@
           <p class="verse-text">
             救主生於今晨，我眾來歡迎；<br />
             天人諸榮耀，完全歸主一身；<br />
-            大哉父真道，藉肉體，來顯明；<span class="chorus-tag">副歌</span>
+            大哉父真道，藉肉體，來顯明；<br />
+            <span class="chorus-tag chorus-tag-line">副歌</span>
           </p>
         </div>
       </div>
@@ -1146,19 +983,26 @@
       <div class="lyric-body font-cormorant">
         <div class="verse-row">
           <p class="verse-text">
-            Let there be peace on earth, And let it begin with me;<br />
-            Let there be peace on earth, The peace that was meant to be.<br />
-            With God as our Father, Brothers all are we;<br />
+            Let there be peace on earth,<br />
+            And let it begin with me;<br />
+            Let there be peace on earth,<br />
+            The peace that was meant to be.<br />
+            With God as our Father,<br />
+            Brothers all are we;<br />
             Let me walk with my brother In perfect harmony.
           </p>
         </div>
 
         <div class="verse-row">
           <p class="verse-text">
-            Let peace begin with me, Let this be the moment now.<br />
-            With every step I take, Let this be my solemn vow:<br />
-            To take each moment and live each moment In peace, eternally.<br />
-            Let there be peace on earth, And let it begin with me.
+            Let peace begin with me,<br />
+            Let this be the moment now.<br />
+            With every step I take,<br />
+            Let this be my solemn vow:<br />
+            To take each moment and live each moment In peace,<br />
+            eternally.<br />
+            Let there be peace on earth,<br />
+            And let it begin with me.
           </p>
         </div>
       </div>
@@ -1180,8 +1024,10 @@
           <p class="verse-text">
             We wish you a merry Christmas, (3)<br />
             And a happy New Year.<br />
-            Good tidings we bring, To you and your kin.<br />
-            We wish you a merry Christmas and a happy New Year.
+            Good tidings we bring,<br />
+            To you and your kin.<br />
+            We wish you a merry Christmas<br />
+            and a happy New Year.
           </p>
         </div>
 
@@ -1190,8 +1036,10 @@
           <p class="verse-text">
             我祝你們聖誕快樂（3）<br />
             並賀新年幸福。<br />
-            因基督降生，大喜的訊息，<br />
-            我祝你們聖誕快樂，並賀新年幸福。
+            因基督降生，<br />
+            大喜的訊息，<br />
+            我祝你們聖誕快樂，<br />
+            並賀新年幸福。
           </p>
         </div>
       </div>
@@ -1207,59 +1055,19 @@
       <p class="interlude-quote font-script">May God bless you always...</p>
     </div>
 
-    <!-- Section 6: Bethlehem Maze & Reflection -->
-    <div id="reflection-maze" class="song-section" style="display: flex; flex-direction: column; gap: 28px;">
-      <!-- Interactive Mini-Game: Find the Way to Bethlehem -->
-      <section class="song-card">
-        <button id="mazeToggleBtn" type="button" class="maze-toggle-btn" aria-expanded="false" aria-controls="mazePanel">
-          <div style="display: flex; align-items: center; gap: 12px;">
-            <span style="font-size: 1.7rem;" aria-hidden="true">🌟</span>
-            <div>
-              <h2 class="maze-toggle-title font-display">Find the Way to Bethlehem</h2>
-              <p class="maze-toggle-sub">尋找伯利恆之路：帶領牧羊人穿過迷宮，尋找馬槽中的聖嬰</p>
-            </div>
-          </div>
-          <span id="mazeChevron" class="maze-chevron">展開 ▾</span>
-        </button>
-
-        <div id="mazePanel" class="maze-panel hidden">
-          <p class="maze-hint">
-            使用方向鍵、滑動、點擊鄰格或下方按鈕，帶領牧羊人 🐑 找到伯利恆之星 🌟！
-          </p>
-
-          <div id="mazeGrid" class="maze-grid" role="grid" aria-label="尋找伯利恆之路迷宮"></div>
-
-          <div id="mazeWinMsg" class="maze-win-msg hidden" role="status" aria-live="polite">
-            🎉 找到了！你們已來到伯利恆馬槽前朝見聖嬰。聖誕蒙福！
-          </div>
-
-          <div class="maze-controls-bar">
-            <div class="dpad" aria-label="方向控制">
-              <div class="dpad-row">
-                <button type="button" class="tool-btn dpad-btn maze-dir" data-dir="up" aria-label="向上移動">▲</button>
-              </div>
-              <div class="dpad-row">
-                <button type="button" class="tool-btn dpad-btn maze-dir" data-dir="left" aria-label="向左移動">◀</button>
-                <button type="button" class="tool-btn dpad-btn maze-dir" data-dir="down" aria-label="向下移動">▼</button>
-                <button type="button" class="tool-btn dpad-btn maze-dir" data-dir="right" aria-label="向右移動">▶</button>
-              </div>
-            </div>
-
-            <button id="mazeResetBtn" type="button" class="tool-btn" style="padding: 8px 16px; border-radius: 999px;">
-              ↻ 重新開始 · Reset
-            </button>
-          </div>
-        </div>
-      </section>
-
+    <!-- Section 6: Closing Reflection -->
+    <div id="reflection-maze" class="song-section">
       <!-- Closing Reflection Card -->
       <section class="song-card reflection-card">
         <div style="color: var(--accent-gold); margin-bottom: 6px;" aria-hidden="true">✦</div>
-        <h2 class="font-display" style="margin: 0; font-size: 1.4rem; color: var(--accent-gold);">Christmas in Your Heart</h2>
+        <h2 class="font-display" style="margin: 0; font-size: 1.7rem; color: var(--accent-gold);">Christmas in Your Heart</h2>
         <p class="lyric-body font-cormorant reflection-quote">
-          Christmas isn't Christmas till it happens in your heart.<br />
-          Somewhere deep inside you is where Christmas really starts;<br />
-          So give your heart to Jesus, you'll discover when you do,<br />
+          Christmas isn't Christmas till<br />
+          it happens in your heart.<br />
+          Somewhere deep inside you<br />
+          is where Christmas really starts;<br />
+          So give your heart to Jesus,<br />
+          you'll discover when you do,<br />
           That it is Christmas really Christmas for you.
         </p>
       </section>
@@ -1268,9 +1076,37 @@
     <!-- Section 7: Blessing, Address, Embedded Map & Connect Links -->
     <footer id="location-connect" class="song-section song-card location-card">
       <div style="padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--border-subtle);">
-        <p class="font-display" style="margin: 0 0 4px; font-size: 1.2rem; font-weight: 600; color: var(--accent-gold);">
-          Merry Christmas · Happy New Year
-        </p>
+        <!-- Outline Word Art: Merry Christmas & Happy New Year -->
+        <div class="outline-greeting-wrap">
+          <svg class="outline-greeting-svg" viewBox="0 0 640 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Merry Christmas and Happy New Year">
+            <!-- Outer Corner Hairline Brackets -->
+            <path d="M18 36 V18 H40 M622 36 V18 H600 M18 140 V158 H40 M622 140 V158 H600" fill="none" stroke="#8c5e24" stroke-width="1.2" stroke-linecap="round" opacity="0.55" />
+
+            <!-- Top Outline Star & Hairline Rules -->
+            <path d="M320 10 L322.6 17.4 L330 20 L322.6 22.6 L320 30 L317.4 22.6 L310 20 L317.4 17.4 Z" fill="none" stroke="#8c5e24" stroke-width="1.2" stroke-linejoin="round" />
+            <line x1="220" y1="20" x2="298" y2="20" stroke="#8c5e24" stroke-width="0.9" opacity="0.45" />
+            <line x1="342" y1="20" x2="420" y2="20" stroke="#8c5e24" stroke-width="0.9" opacity="0.45" />
+
+            <!-- Merry Christmas (Layered Hollow Outline Lettering) -->
+            <text x="323" y="84" text-anchor="middle" fill="none" stroke="#8c5e24" stroke-width="0.9" stroke-linejoin="round" opacity="0.35" style="font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif; font-size: 54px; font-weight: 700; letter-spacing: 1.8px;">Merry Christmas</text>
+            <text x="320" y="81" text-anchor="middle" fill="none" stroke="#7d2929" stroke-width="1.6" stroke-linejoin="round" style="font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif; font-size: 54px; font-weight: 700; letter-spacing: 1.8px;">Merry Christmas</text>
+
+            <!-- Center Outline Diamond Divider -->
+            <line x1="92" y1="103" x2="294" y2="103" stroke="#8c5e24" stroke-width="1" opacity="0.5" />
+            <circle cx="304" cy="103" r="2.2" fill="none" stroke="#8c5e24" stroke-width="1" />
+            <polygon points="320,95 327,103 320,111 313,103" fill="none" stroke="#7d2929" stroke-width="1.2" stroke-linejoin="round" />
+            <circle cx="336" cy="103" r="2.2" fill="none" stroke="#8c5e24" stroke-width="1" />
+            <line x1="346" y1="103" x2="548" y2="103" stroke="#8c5e24" stroke-width="1" opacity="0.5" />
+
+            <!-- Flanking Outline Stars -->
+            <path d="M74 130 L76.2 135.8 L82 138 L76.2 140.2 L74 146 L71.8 140.2 L66 138 L71.8 135.8 Z" fill="none" stroke="#7d2929" stroke-width="1.1" stroke-linejoin="round" opacity="0.7" />
+            <path d="M566 130 L568.2 135.8 L574 138 L568.2 140.2 L566 146 L563.8 140.2 L558 138 L563.8 135.8 Z" fill="none" stroke="#7d2929" stroke-width="1.1" stroke-linejoin="round" opacity="0.7" />
+
+            <!-- Happy New Year (Layered Hollow Outline Lettering) -->
+            <text x="322.5" y="153" text-anchor="middle" fill="none" stroke="#7d2929" stroke-width="0.8" stroke-linejoin="round" opacity="0.3" style="font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif; font-size: 44px; font-weight: 700; letter-spacing: 2.8px;">Happy New Year</text>
+            <text x="320" y="150" text-anchor="middle" fill="none" stroke="#8c5e24" stroke-width="1.45" stroke-linejoin="round" style="font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif; font-size: 44px; font-weight: 700; letter-spacing: 2.8px;">Happy New Year</text>
+          </svg>
+        </div>
         <p class="font-serif-tc" style="margin: 0; font-size: 1.08rem; color: var(--text-primary);">
           聖誕蒙福 · 新年進步
         </p>
@@ -1288,7 +1124,7 @@
 
       <!-- Connect with Us Section -->
       <div class="connect-section">
-        <h3 class="connect-heading">Connect with Us · 聯絡我們</h3>
+        <h3 class="connect-heading">Connect with Us</h3>
         <div class="connect-grid">
           <!-- Facebook -->
           <a href="https://www.facebook.com/skhhsc/" target="_blank" rel="noopener noreferrer" class="connect-card" aria-label="Facebook">
@@ -1320,9 +1156,9 @@
           </a>
 
           <!-- Church Website -->
-          <a href="https://dek.hkskh.org/holyspirit/index.aspx?lang=2" target="_blank" rel="noopener noreferrer" class="connect-card" aria-label="教會網頁">
+          <a href="https://dek.hkskh.org/holyspirit/index.aspx?lang=2" target="_blank" rel="noopener noreferrer" class="connect-card" aria-label="教堂網頁">
             <img src="./SKHHSC_logo.jpg" onerror="this.onerror=null; this.src='https://johnnyho1415.github.io/skhhsc_carol2026/SKHHSC_logo.jpg';" alt="香港聖公會靈風堂網頁" class="connect-church-logo">
-            <span class="connect-label">教會網頁</span>
+            <span class="connect-label">教堂網頁</span>
           </a>
         </div>
       </div>
@@ -1347,48 +1183,32 @@
       /* 1. Gentle Falling Snow + Toggle */
       const snowContainer = document.getElementById('snowContainer');
       const snowToggleBtn = document.getElementById('snowToggleBtn');
-      const flakeCount = 24;
-      for (let i = 0; i < flakeCount; i++) {
-        const flake = document.createElement('span');
-        flake.className = 'snowflake';
-        const size = (Math.random() * 3.5 + 2).toFixed(1);
-        flake.style.width = size + 'px';
-        flake.style.height = size + 'px';
-        flake.style.left = (Math.random() * 100).toFixed(2) + '%';
-        flake.style.animationDuration = (Math.random() * 12 + 12).toFixed(1) + 's';
-        flake.style.animationDelay = (-Math.random() * 18).toFixed(1) + 's';
-        snowContainer.appendChild(flake);
+      if (snowContainer) {
+        const flakeCount = 24;
+        for (let i = 0; i < flakeCount; i++) {
+          const flake = document.createElement('span');
+          flake.className = 'snowflake';
+          const size = (Math.random() * 3.5 + 2).toFixed(1);
+          flake.style.width = size + 'px';
+          flake.style.height = size + 'px';
+          flake.style.left = (Math.random() * 100).toFixed(2) + '%';
+          flake.style.animationDuration = (Math.random() * 12 + 12).toFixed(1) + 's';
+          flake.style.animationDelay = (-Math.random() * 18).toFixed(1) + 's';
+          snowContainer.appendChild(flake);
+        }
       }
 
-      snowToggleBtn.addEventListener('click', function () {
-        const hidden = snowContainer.classList.toggle('is-hidden');
-        snowToggleBtn.classList.toggle('is-on', !hidden);
-      });
-
-      /* 2. Theme Toggle (Candlelight Dark <-> Warm Parchment Light) */
-      const htmlEl = document.documentElement;
-      const themeToggleBtn = document.getElementById('themeToggleBtn');
-      const themeIcon = document.getElementById('themeIcon');
-
-      function applyTheme(theme) {
-        htmlEl.setAttribute('data-theme', theme);
-        themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
-        try { localStorage.setItem('carol-theme-2026', theme); } catch (e) {}
-      }
-
-      try {
-        const saved = localStorage.getItem('carol-theme-2026');
-        if (saved === 'light' || saved === 'dark') applyTheme(saved);
-      } catch (e) {}
-
-      if (themeToggleBtn) {
-        themeToggleBtn.addEventListener('click', function () {
-          const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-          applyTheme(next);
+      if (snowToggleBtn && snowContainer) {
+        snowToggleBtn.addEventListener('click', function () {
+          const hidden = snowContainer.classList.toggle('is-hidden');
+          snowToggleBtn.classList.toggle('is-on', !hidden);
         });
       }
 
-      /* 3. Dynamic Lyric Font Size (--lyric-scale) */
+      /* 2. Dynamic Lyric Font Size (--lyric-scale) */
+      const htmlEl = document.documentElement;
+      const fontUpBtn = document.getElementById('fontUpBtn');
+      const fontDownBtn = document.getElementById('fontDownBtn');
       let lyricScale = 1;
       const MIN_SCALE = 0.85;
       const MAX_SCALE = 1.5;
@@ -1398,82 +1218,21 @@
         htmlEl.style.setProperty('--lyric-scale', lyricScale.toFixed(2));
       }
 
-      document.getElementById('fontUpBtn').addEventListener('click', function () {
-        lyricScale = Math.min(MAX_SCALE, lyricScale + STEP_SCALE);
-        updateFontSize();
-      });
-
-      document.getElementById('fontDownBtn').addEventListener('click', function () {
-        lyricScale = Math.max(MIN_SCALE, lyricScale - STEP_SCALE);
-        updateFontSize();
-      });
-
-      /* 4. Hands-Free Auto-Scroll (Slow / Medium) */
-      const autoScrollBtn = document.getElementById('autoScrollBtn');
-      const autoScrollIcon = document.getElementById('autoScrollIcon');
-      const autoScrollLabel = document.getElementById('autoScrollLabel');
-      const scrollSpeedBtn = document.getElementById('scrollSpeedBtn');
-
-      let isAutoScrolling = false;
-      let speedMode = 'slow';
-      let lastTime = null;
-      let rafId = null;
-
-      function stepScroll(ts) {
-        if (!isAutoScrolling) return;
-        if (lastTime !== null) {
-          const dt = (ts - lastTime) / 1000;
-          const pxPerSec = speedMode === 'slow' ? 24 : 48;
-          window.scrollBy(0, pxPerSec * dt);
-        }
-        lastTime = ts;
-        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
-          stopAutoScroll();
-          return;
-        }
-        rafId = requestAnimationFrame(stepScroll);
+      if (fontUpBtn) {
+        fontUpBtn.addEventListener('click', function () {
+          lyricScale = Math.min(MAX_SCALE, lyricScale + STEP_SCALE);
+          updateFontSize();
+        });
       }
 
-      function startAutoScroll() {
-        isAutoScrolling = true;
-        lastTime = null;
-        autoScrollBtn.classList.add('is-on');
-        autoScrollIcon.textContent = '⏸';
-        autoScrollLabel.textContent = 'Pause';
-        scrollSpeedBtn.classList.remove('hidden');
-        rafId = requestAnimationFrame(stepScroll);
+      if (fontDownBtn) {
+        fontDownBtn.addEventListener('click', function () {
+          lyricScale = Math.max(MIN_SCALE, lyricScale - STEP_SCALE);
+          updateFontSize();
+        });
       }
 
-      function stopAutoScroll() {
-        isAutoScrolling = false;
-        if (rafId) cancelAnimationFrame(rafId);
-        rafId = null;
-        lastTime = null;
-        autoScrollBtn.classList.remove('is-on');
-        autoScrollIcon.textContent = '▶';
-        autoScrollLabel.textContent = 'Auto';
-        scrollSpeedBtn.classList.add('hidden');
-      }
-
-      autoScrollBtn.addEventListener('click', function () {
-        if (isAutoScrolling) stopAutoScroll();
-        else startAutoScroll();
-      });
-
-      scrollSpeedBtn.addEventListener('click', function () {
-        speedMode = speedMode === 'slow' ? 'medium' : 'slow';
-        scrollSpeedBtn.textContent = speedMode === 'slow' ? '慢' : '中';
-      });
-
-      window.addEventListener('wheel', function () {
-        if (isAutoScrolling) stopAutoScroll();
-      }, { passive: true });
-
-      window.addEventListener('touchmove', function () {
-        if (isAutoScrolling) stopAutoScroll();
-      }, { passive: true });
-
-      /* 5. Reading Progress Bar & Active Quick-Jump Pill */
+      /* 3. Reading Progress Bar & Active Quick-Jump Pill */
       const readingProgress = document.getElementById('readingProgress');
       const sections = Array.from(document.querySelectorAll('.song-section'));
       const navPills = Array.from(document.querySelectorAll('#songNav .pill-btn'));
@@ -1483,7 +1242,9 @@
         const scrollTop = window.scrollY;
         const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
         const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0;
-        readingProgress.style.width = pct.toFixed(1) + '%';
+        if (readingProgress) {
+          readingProgress.style.width = pct.toFixed(1) + '%';
+        }
 
         if (sections.length === 0) return;
 
@@ -1497,7 +1258,7 @@
         navPills.forEach(function (pill) {
           const isActive = pill.getAttribute('data-target') === activeId;
           pill.classList.toggle('active', isActive);
-          if (isActive) {
+          if (isActive && songNav) {
             const left = pill.offsetLeft - (songNav.offsetWidth / 2) + (pill.offsetWidth / 2);
             songNav.scrollTo({ left: left, behavior: 'smooth' });
           }
@@ -1506,139 +1267,6 @@
 
       window.addEventListener('scroll', updateScrollUI, { passive: true });
       updateScrollUI();
-
-      /* 6. Interactive Bethlehem Maze (Arrow Keys, Swipe, Tap & D-Pad) */
-      const mazeToggleBtn = document.getElementById('mazeToggleBtn');
-      const mazePanel = document.getElementById('mazePanel');
-      const mazeChevron = document.getElementById('mazeChevron');
-      const mazeGridEl = document.getElementById('mazeGrid');
-      const mazeWinMsg = document.getElementById('mazeWinMsg');
-      const mazeResetBtn = document.getElementById('mazeResetBtn');
-
-      const MAZE_MAP = [
-        [1, 1, 1, 1, 1, 1, 1, 1, 1],
-        [1, 0, 0, 0, 0, 0, 1, 0, 1],
-        [1, 0, 1, 1, 1, 0, 1, 0, 1],
-        [1, 0, 1, 0, 0, 0, 0, 0, 1],
-        [0, 0, 1, 0, 2, 1, 1, 0, 1],
-        [1, 0, 1, 1, 1, 1, 0, 0, 1],
-        [1, 0, 0, 0, 0, 0, 0, 1, 1],
-        [1, 1, 1, 0, 1, 0, 0, 0, 1],
-        [1, 1, 1, 1, 1, 1, 1, 1, 1]
-      ];
-
-      let player = { r: 4, c: 0 };
-      let visited = new Set(['4,0']);
-      let solved = false;
-
-      function renderMaze() {
-        if (!mazeGridEl) return;
-        mazeGridEl.innerHTML = '';
-        for (let r = 0; r < MAZE_MAP.length; r++) {
-          for (let c = 0; c < MAZE_MAP[r].length; c++) {
-            const val = MAZE_MAP[r][c];
-            const cell = document.createElement('div');
-            cell.className = 'maze-cell';
-
-            if (val === 1) {
-              cell.classList.add('wall');
-            } else {
-              cell.classList.add('path');
-              if (visited.has(r + ',' + c)) cell.classList.add('visited');
-              if (val === 2) cell.classList.add('goal');
-              cell.addEventListener('click', function () {
-                const dr = r - player.r;
-                const dc = c - player.c;
-                if (Math.abs(dr) + Math.abs(dc) === 1) move(dr, dc);
-              });
-            }
-
-            if (player.r === r && player.c === c) {
-              cell.textContent = solved ? '🎉' : '🐑';
-            } else if (val === 2) {
-              cell.textContent = '🌟';
-            }
-            mazeGridEl.appendChild(cell);
-          }
-        }
-      }
-
-      function move(dr, dc) {
-        if (solved) return;
-        const nr = player.r + dr;
-        const nc = player.c + dc;
-        if (nr < 0 || nr >= MAZE_MAP.length || nc < 0 || nc >= MAZE_MAP[0].length) return;
-        if (MAZE_MAP[nr][nc] === 1) return;
-        player = { r: nr, c: nc };
-        visited.add(nr + ',' + nc);
-        if (MAZE_MAP[nr][nc] === 2) {
-          solved = true;
-          if (mazeWinMsg) mazeWinMsg.classList.remove('hidden');
-        }
-        renderMaze();
-      }
-
-      function resetMaze() {
-        player = { r: 4, c: 0 };
-        visited = new Set(['4,0']);
-        solved = false;
-        if (mazeWinMsg) mazeWinMsg.classList.add('hidden');
-        renderMaze();
-      }
-
-      if (mazeToggleBtn && mazePanel && mazeChevron) {
-        mazeToggleBtn.addEventListener('click', function () {
-          const isHidden = mazePanel.classList.toggle('hidden');
-          mazeToggleBtn.setAttribute('aria-expanded', String(!isHidden));
-          mazeChevron.textContent = isHidden ? '展開 ▾' : '收起 ▴';
-        });
-      }
-
-      document.querySelectorAll('.maze-dir').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const dir = btn.getAttribute('data-dir');
-          if (dir === 'up') move(-1, 0);
-          if (dir === 'down') move(1, 0);
-          if (dir === 'left') move(0, -1);
-          if (dir === 'right') move(0, 1);
-        });
-      });
-
-      if (mazeResetBtn) {
-        mazeResetBtn.addEventListener('click', resetMaze);
-      }
-
-      // Keyboard Arrows
-      window.addEventListener('keydown', function (e) {
-        if (!mazePanel || mazePanel.classList.contains('hidden')) return;
-        if (e.key === 'ArrowUp') { e.preventDefault(); move(-1, 0); }
-        if (e.key === 'ArrowDown') { e.preventDefault(); move(1, 0); }
-        if (e.key === 'ArrowLeft') { e.preventDefault(); move(0, -1); }
-        if (e.key === 'ArrowRight') { e.preventDefault(); move(0, 1); }
-      });
-
-      // Touch Swipe on Maze Grid
-      if (mazeGridEl) {
-        let touchStartX = 0;
-        let touchStartY = 0;
-        mazeGridEl.addEventListener('touchstart', function (e) {
-          if (e.touches.length === 1) {
-            touchStartX = e.touches[0].clientX;
-            touchStartY = e.touches[0].clientY;
-          }
-        }, { passive: true });
-
-        mazeGridEl.addEventListener('touchend', function (e) {
-          if (e.changedTouches.length !== 1) return;
-          const dx = e.changedTouches[0].clientX - touchStartX;
-          const dy = e.changedTouches[0].clientY - touchStartY;
-          if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
-          if (Math.abs(dx) > Math.abs(dy)) move(0, dx > 0 ? 1 : -1);
-          else move(dy > 0 ? 1 : -1, 0);
-        }, { passive: true });
-      }
-
-      renderMaze();
     })();
   </script>
 </body>
