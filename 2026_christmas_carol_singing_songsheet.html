@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>2026 Christmas Carol Singing · 聖公會靈風堂</title>
+
+  <!-- Google Fonts: Playfair Display, Noto Serif TC, Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================================================
+       Theme Variables & Design Tokens
+       Default: Candlelight Dark Mode (comfortable for evening caroling)
+       Toggle: Warm Parchment Light Mode
+       ========================================================================== */
+    :root {
+      --bg-page: #0e1a2b;
+      --bg-surface: rgba(20, 34, 54, 0.88);
+      --bg-surface-solid: #142236;
+      --bg-nav: rgba(14, 26, 43, 0.92);
+      --bg-callout: rgba(229, 193, 123, 0.09);
+      --bg-pill: rgba(255, 255, 255, 0.06);
+      --bg-pill-active: #e5c17b;
+      --text-pill-active: #0e1a2b;
+
+      --text-primary: #faf6ee;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --accent-gold: #e5c17b;
+      --accent-highlight: #a83232;
+      --accent-badge-bg: rgba(168, 50, 50, 0.25);
+      --accent-badge-text: #f8b4b4;
+
+      --border-subtle: rgba(229, 193, 123, 0.18);
+      --border-strong: rgba(229, 193, 123, 0.45);
+      --shadow-card: 0 12px 32px -10px rgba(0, 0, 0, 0.45);
+
+      --maze-wall: #223654;
+      --maze-path: #0b1422;
+      --maze-visited: rgba(229, 193, 123, 0.16);
+
+      --lyric-scale: 1;
+    }
+
+    html[data-theme="light"] {
+      --bg-page: #fcf8f0;
+      --bg-surface: rgba(255, 253, 248, 0.94);
+      --bg-surface-solid: #fffdf8;
+      --bg-nav: rgba(252, 248, 240, 0.94);
+      --bg-callout: rgba(29, 77, 58, 0.06);
+      --bg-pill: rgba(29, 77, 58, 0.08);
+      --bg-pill-active: #1d4d3a;
+      --text-pill-active: #fcf8f0;
+
+      --text-primary: #1f242d;
+      --text-secondary: #3f4756;
+      --text-muted: #647084;
+
+      --accent-gold: #b88933;
+      --accent-highlight: #1d4d3a;
+      --accent-badge-bg: rgba(29, 77, 58, 0.12);
+      --accent-badge-text: #1d4d3a;
+
+      --border-subtle: rgba(184, 137, 51, 0.26);
+      --border-strong: rgba(29, 77, 58, 0.4);
+      --shadow-card: 0 10px 28px -10px rgba(31, 36, 45, 0.1);
+
+      --maze-wall: #1d4d3a;
+      --maze-path: #f4ecdc;
+      --maze-visited: rgba(184, 137, 51, 0.2);
+    }
+
+    /* ==========================================================================
+       Base Typography & Smooth Scrolling
+       ========================================================================== */
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', 'Noto Serif TC', Georgia, serif;
+    }
+
+    .font-serif-tc {
+      font-family: 'Noto Serif TC', 'Playfair Display', serif;
+    }
+
+    /* Dynamic lyric font scaling */
+    .lyric-body {
+      font-size: calc(1.08rem * var(--lyric-scale));
+      line-height: 1.9;
+      transition: font-size 0.2s ease;
+    }
+
+    /* Offset anchor scroll so sticky header doesn't cover song titles */
+    .song-section {
+      scroll-margin-top: 7.5rem;
+    }
+
+    /* ==========================================================================
+       Subtle Falling Snow Atmosphere (Low Opacity, Non-Distracting)
+       ========================================================================== */
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      opacity: 0.22;
+      animation-name: snowfall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    html[data-theme="light"] .snowflake {
+      opacity: 0.18;
+    }
+
+    @keyframes snowfall {
+      0% {
+        transform: translate3d(0, -10px, 0);
+      }
+      50% {
+        transform: translate3d(14px, 50vh, 0);
+      }
+      100% {
+        transform: translate3d(-10px, 105vh, 0);
+      }
+    }
+
+    /* ==========================================================================
+       Cards, Callouts, Pills & Custom Scrollbar
+       ========================================================================== */
+    .song-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .refrain-box {
+      background: var(--bg-callout);
+      border-left: 3.5px solid var(--accent-gold);
+      border-top: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .sticky-header {
+      background: var(--bg-nav);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .pill-btn {
+      background: var(--bg-pill);
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      transition: all 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .pill-btn.active {
+      background: var(--bg-pill-active);
+      color: var(--text-pill-active);
+      font-weight: 600;
+      box-shadow: 0 2px 10px rgba(229, 193, 123, 0.25);
+    }
+
+    /* Hide scrollbar for horizontal pill strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .tool-btn {
+      background: var(--bg-pill);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      transition: all 0.2s ease;
+    }
+
+    .tool-btn:hover,
+    .tool-btn:active {
+      border-color: var(--accent-gold);
+      transform: translateY(-1px);
+    }
+
+    .tool-btn.is-on {
+      background: var(--accent-gold);
+      color: #0e1a2b;
+      border-color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    /* Maze Grid */
+    .maze-grid {
+      display: grid;
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      gap: 2px;
+      background: var(--border-subtle);
+      padding: 4px;
+      border-radius: 14px;
+      max-width: 340px;
+      margin: 0 auto;
+      touch-action: manipulation;
+    }
+
+    .maze-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      user-select: none;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .maze-cell.wall {
+      background: var(--maze-wall);
+    }
+
+    .maze-cell.path {
+      background: var(--maze-path);
+      cursor: pointer;
+    }
+
+    .maze-cell.visited {
+      background: var(--maze-visited);
+    }
+
+    .maze-cell.goal {
+      background: rgba(229, 193, 123, 0.24);
+      box-shadow: inset 0 0 0 1.5px var(--accent-gold);
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    .star-pulse {
+      animation: gentlePulse 2.8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-300/30">
+
+  <!-- Subtle Falling Snow Background -->
+  <div class="snow-container" id="snowContainer" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       Sticky Top Control Bar (Progress Bar + Toolbar + Quick-Jump Song Pills)
+       ======================================================================== -->
+  <header class="sticky-header fixed top-0 left-0 right-0 z-40">
+    <!-- Thin Reading Progress Bar -->
+    <div class="w-full h-1 bg-transparent overflow-hidden">
+      <div id="readingProgress" class="h-full transition-all duration-150" style="width: 0%; background: linear-gradient(90deg, var(--accent-highlight), var(--accent-gold));"></div>
+    </div>
+
+    <div class="max-w-2xl mx-auto px-3 pt-2 pb-2.5">
+      <!-- Top Row: Mini Brand + Utility Controls -->
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <a href="#top" class="flex items-center gap-1.5 text-xs sm:text-sm font-serif-tc font-semibold tracking-wide" style="color: var(--accent-gold);">
+          <!-- Mini Star SVG -->
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z" />
+          </svg>
+          <span class="truncate">聖公會靈風堂 · 2026</span>
+        </a>
+
+        <!-- Compact Toolbar: Text Size, Auto-Scroll, Theme Toggle -->
+        <div class="flex items-center gap-1.5">
+          <!-- Font Size Decrease / Increase -->
+          <button id="fontDownBtn" type="button" class="tool-btn rounded-lg px-2 py-1 text-xs font-medium" aria-label="Decrease text size" title="縮小字體">A-</button>
+          <button id="fontUpBtn" type="button" class="tool-btn rounded-lg px-2 py-1 text-xs font-medium" aria-label="Increase text size" title="放大字體">A+</button>
+
+          <!-- Auto-Scroll Toggle + Speed -->
+          <button id="autoScrollBtn" type="button" class="tool-btn rounded-lg px-2.5 py-1 text-xs flex items-center gap-1" aria-label="Toggle auto-scroll" title="自動捲動">
+            <span id="autoScrollIcon">▶</span>
+            <span id="autoScrollLabel" class="hidden sm:inline">Auto</span>
+          </button>
+          <button id="scrollSpeedBtn" type="button" class="tool-btn rounded-lg px-2 py-1 text-xs hidden" aria-label="Change auto-scroll speed" title="切換捲動速度">慢</button>
+
+          <!-- Light / Dark Theme Toggle -->
+          <button id="themeToggleBtn" type="button" class="tool-btn rounded-lg px-2.5 py-1 text-xs flex items-center gap-1" aria-label="Toggle light or dark mode" title="切換日/夜間模式">
+            <span id="themeIcon">☀️</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Horizontal Scrollable Quick-Jump Song Pills -->
+      <nav id="songNav" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" aria-label="Song quick navigation">
+        <a href="#song-1" data-target="song-1" class="pill-btn active rounded-full px-3 py-1 text-xs">1. 齊來崇拜歌</a>
+        <a href="#song-2" data-target="song-2" class="pill-btn rounded-full px-3 py-1 text-xs">2. Joy to the World</a>
+        <a href="#song-3" data-target="song-3" class="pill-btn rounded-full px-3 py-1 text-xs">3. God Rest Ye Merry</a>
+        <a href="#song-4" data-target="song-4" class="pill-btn rounded-full px-3 py-1 text-xs">4. Peace on Earth</a>
+        <a href="#song-5" data-target="song-5" class="pill-btn rounded-full px-3 py-1 text-xs">5. Merry Christmas</a>
+        <a href="#song-6" data-target="song-6" class="pill-btn rounded-full px-3 py-1 text-xs">6. Christmas in Your Heart</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       Main Content Container
+       ======================================================================== -->
+  <main id="top" class="relative z-10 max-w-2xl mx-auto px-4 pt-28 pb-16 space-y-8">
+
+    <!-- ======================================================================
+         Hero Section
+         ====================================================================== -->
+    <section class="song-card rounded-3xl p-6 sm:p-9 text-center relative overflow-hidden">
+      <!-- Decorative Corner Glow -->
+      <div class="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full opacity-20 blur-3xl" style="background: var(--accent-gold);"></div>
+
+      <!-- Decorative SVG: Star of Bethlehem, Doves & Snowflakes -->
+      <div class="flex justify-center mb-4">
+        <svg class="w-48 h-20" viewBox="0 0 240 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Left Dove -->
+          <path d="M52 62c-10-4-18-12-20-22 6 3 12 4 17 2-5-6-6-13-4-19 5 6 11 11 18 14 5-3 11-2 15 2-4 3-7 7-8 12 3 2 6 4 10 5-7 5-18 9-28 6z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-gold);" opacity="0.85"/>
+          <!-- Right Dove -->
+          <path d="M188 62c10-4 18-12 20-22-6 3-12 4-17 2 5-6 6-13 4-19-5 6-11 11-18 14-5-3-11-2-15 2 4 3 7 7 8 12-3 2-6 4-10 5 7 5 18 9 28 6z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-gold);" opacity="0.85"/>
+          <!-- Center Star of Bethlehem -->
+          <g class="star-pulse" style="transform-origin: 120px 44px; color: var(--accent-gold);">
+            <path d="M120 10L124.5 38.5L152 44L124.5 49.5L120 82L115.5 49.5L88 44L115.5 38.5L120 10Z" fill="currentColor"/>
+            <path d="M120 26L122 41L136 44L122 47L120 62L118 47L104 44L118 41L120 26Z" fill="var(--bg-page)" opacity="0.35"/>
+          </g>
+          <!-- Delicate Snowflakes -->
+          <circle cx="80" cy="24" r="2" fill="currentColor" style="color: var(--accent-gold);" opacity="0.6"/>
+          <circle cx="160" cy="24" r="2" fill="currentColor" style="color: var(--accent-gold);" opacity="0.6"/>
+          <circle cx="94" cy="72" r="1.6" fill="currentColor" style="color: var(--accent-gold);" opacity="0.5"/>
+          <circle cx="146" cy="72" r="1.6" fill="currentColor" style="color: var(--accent-gold);" opacity="0.5"/>
+        </svg>
+      </div>
+
+      <!-- Church Tag -->
+      <div class="inline-flex items-center gap-2 rounded-full px-4 py-1 text-xs sm:text-sm font-medium tracking-widest mb-4" style="background: var(--accent-badge-bg); color: var(--accent-badge-text); border: 1px solid var(--border-subtle);">
+        <span>聖公會靈風堂</span>
+      </div>
+
+      <!-- Display Quote -->
+      <h1 class="font-display text-3xl sm:text-4xl font-bold leading-tight tracking-tight mb-3" style="color: var(--text-primary);">
+        Peace on earth<br />
+        <span class="italic font-medium" style="color: var(--accent-gold);">begins with Jesus</span>
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="text-sm sm:text-base font-serif-tc tracking-wide mb-5" style="color: var(--text-secondary);">
+        2026 Christmas Carol Singing · 聖誕報佳音歌紙
+      </p>
+
+      <!-- Quick Start Hint -->
+      <div class="inline-flex items-center gap-2 text-xs rounded-xl px-3.5 py-2" style="background: var(--bg-pill); color: var(--text-muted);">
+        <span>向下捲動跟唱 · 點擊上方歌名快速跳轉</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Song 1: 齊來崇拜歌
+         ====================================================================== -->
+    <article id="song-1" class="song-section song-card rounded-3xl p-5 sm:p-8">
+      <div class="flex items-center gap-3 mb-5 pb-4 border-b" style="border-color: var(--border-subtle);">
+        <span class="w-9 h-9 rounded-2xl flex items-center justify-center font-display font-bold text-base shrink-0" style="background: var(--accent-gold); color: #0e1a2b;">1</span>
+        <div>
+          <h2 class="font-serif-tc text-xl sm:text-2xl font-bold" style="color: var(--text-primary);">齊來崇拜歌</h2>
+          <p class="text-xs tracking-wider uppercase" style="color: var(--accent-gold);">O Come, All Ye Faithful</p>
+        </div>
+      </div>
+
+      <div class="lyric-body font-serif-tc space-y-5">
+        <!-- Verse 1 -->
+        <div class="flex gap-3">
+          <span class="font-display font-bold text-sm mt-1 shrink-0" style="color: var(--accent-gold);">1.</span>
+          <p>
+            齊來，宗主信徒，快樂又歡欣，<br />
+            齊來，一齊來，大家上伯利恆；<br />
+            來朝見聖嬰，天使王早已降生；
+          </p>
+        </div>
+
+        <!-- Chorus Callout -->
+        <div class="refrain-box rounded-2xl p-4">
+          <div class="text-xs font-sans font-semibold tracking-widest uppercase mb-1" style="color: var(--accent-gold);">副歌 · Chorus</div>
+          <p class="font-semibold" style="color: var(--text-primary);">
+            齊來虔誠同崇拜 (3) 主基督。
+          </p>
+        </div>
+
+        <!-- Verse 2 -->
+        <div class="flex gap-3">
+          <span class="font-display font-bold text-sm mt-1 shrink-0" style="color: var(--accent-gold);">2.</span>
+          <p>
+            由上主的上主，光明的光明，<br />
+            虛心並不嫌童貞女胎中生，<br />
+            真主的真主，是生成，非造成； <span class="text-sm font-sans font-semibold px-1.5 py-0.5 rounded" style="background: var(--bg-callout); color: var(--accent-gold);">(副歌)</span>
+          </p>
+        </div>
+
+        <!-- Verse 3 -->
+        <div class="flex gap-3">
+          <span class="font-display font-bold text-sm mt-1 shrink-0" style="color: var(--accent-gold);">3.</span>
+          <p>
+            天使結成樂隊，歡然同歌唱，<br />
+            光明眾天軍，來高聲同讚揚：<br />
+            至高的處所，榮耀歸與君王； <span class="text-sm font-sans font-semibold px-1.5 py-0.5 rounded" style="background: var(--bg-callout); color: var(--accent-gold);">(副歌)</span>
+          </p>
+        </div>
+
+        <!-- Verse 4 -->
+        <div class="flex gap-3">
+          <span class="font-display font-bold text-sm mt-1 shrink-0" style="color: var(--accent-gold);">4.</span>
+          <p>
+            救主生於今晨，我眾來歡迎；<br />
+            天人諸榮耀，完全歸主一身；<br />
+            大哉父真道，藉肉體，來顯明； <span class="text-sm font-sans font-semibold px-1.5 py-0.5 rounded" style="background: var(--bg-callout); color: var(--accent-gold);">(副歌)</span>
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         Song 2: Joy to the World
+         ====================================================================== -->
+    <article id="song-2" class="song-section song-card rounded-3xl p-5 sm:p-8">
+      <div class="flex items-center gap-3 mb-5 pb-4 border-b" style="border-color: var(--border-subtle);">
+        <span class="w-9 h-9 rounded-2xl flex items-center justify-center font-display font-bold text-base shrink-0" style="background: var(--accent-gold); color: #0e1a2b;">2</span>
+        <div>
+          <h2 class="font-display text-xl sm:text-2xl font-bold" style="color: var(--text-primary);">Joy to the World</h2>
+          <p class="text-xs font-serif-tc" style="color: var(--accent-gold);">普世歡騰</p>
+        </div>
+      </div>
+
+      <div class="lyric-body space-y-5">
+        <!-- Verse 1 -->
+        <div class="flex gap-3">
+          <span class="font-display font-bold text-sm mt-1 shrink-0" style="color: var(--accent-gold);">1.</span>
+          <p>
+            Joy to the world; the Lord is come;<br />
+            Let Earth receive her King;<br />
+            Let ev'ry Heart prepare him room,<br />
+            And Heav'n and nature sing.
+          </p>
+        </div>
+
+        <!-- Verse 2 -->
+        <div class="flex gap-3">
+          <span class="font-display font-bold text-sm mt-1 shrink-0" style="color: var(--accent-gold);">2.</span>
+          <p>
+            Joy to the Earth, the Savior reigns,<br />
+            Let men their Songs employ,<br />
+            While fields and floods, rocks, hills and plains,<br />
+            Repeat the sounding joy.
+          </p>
+        </div>
+
+        <!-- Verse 3 -->
+        <div class="flex gap-3">
+          <span class="font-display font-bold text-sm mt-1 shrink-0" style="color: var(--accent-gold);">3.</span>
+          <p>
+            No more let sins and sorrows grow,<br />
+            Nor thorns infest the ground;<br />
+            He comes to make his blessings flow<br />
+            Far as the curse is found.
+          </p>
+        </div>
+
+        <!-- Verse 4 -->
+        <div class="flex gap-3">
+          <span class="font-display font-bold text-sm mt-1 shrink-0" style="color: var(--accent-gold);">4.</span>
+          <p>
+            He rules the world with truth and grace,<br />
+            And makes the nations prove<br />
+            The glories of his righteousness,<br />
+            And wonders of his love.
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         Decorative Interlude Divider: May God Bless You Always
+         ====================================================================== -->
+    <div class="py-4 text-center flex flex-col items-center justify-center" aria-label="Blessing interlude">
+      <div class="flex items-center gap-3 w-full max-w-xs mb-3">
+        <div class="h-px flex-1" style="background: linear-gradient(90deg, transparent, var(--accent-gold));"></div>
+        <!-- Heart & Rays SVG -->
+        <svg class="w-10 h-10 shrink-0" viewBox="0 0 48 48" fill="none" style="color: var(--accent-gold);" aria-hidden="true">
+          <path d="M24 37s-11-7.2-11-15.2C13 17.5 16.3 14.5 20 14.5c2.2 0 3.4 1.1 4 2.3.6-1.2 1.8-2.3 4-2.3 3.7 0 7 3 7 7.3C35 29.8 24 37 24 37z" fill="currentColor" opacity="0.22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M24 5v4M13 8l2 3.2M35 8l-2 3.2M7 18l3.5 1.2M41 18l-3.5 1.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <div class="h-px flex-1" style="background: linear-gradient(90deg, var(--accent-gold), transparent);"></div>
+      </div>
+      <p class="font-display italic text-xl sm:text-2xl tracking-wide" style="color: var(--accent-gold);">
+        May God Bless You Always
+      </p>
+    </div>
+
+    <!-- ======================================================================
+         Song 3: God Rest Ye Merry Gentlemen
+         ====================================================================== -->
+    <article id="song-3" class="song-section song-card rounded-3xl p-5 sm:p-8">
+      <div class="flex items-center gap-3 mb-5 pb-4 border-b" style="border-color: var(--border-subtle);">
+        <span class="w-9 h-9 rounded-2xl flex items-center justify-center font-display font-bold text-base shrink-0" style="background: var(--accent-gold); color: #0e1a2b;">3</span>
+        <div>
+          <h2 class="font-display text-xl sm:text-2xl font-bold" style="color: var(--text-primary);">God Rest Ye Merry Gentlemen</h2>
+          <p class="text-xs font-serif-tc" style="color: var(--accent-gold);">上帝賜福眾信徒</p>
+        </div>
+      </div>
+
+      <div class="lyric-body space-y-5">
+        <!-- Verse 1 -->
+        <div class="flex gap-3">
+          <span class="font-display font-bold text-sm mt-1 shrink-0" style="color: var(--accent-gold);">1.</span>
+          <p>
+            God rest ye merry gentlemen, Let nothing you dismay<br />
+            Remember Christ our Savior Was born on Christmas Day<br />
+            To save us all from Satan's pow'r When we were gone astray
+          </p>
+        </div>
+
+        <!-- Refrain Callout -->
+        <div class="refrain-box rounded-2xl p-4">
+          <div class="text-xs font-sans font-semibold tracking-widest uppercase mb-1" style="color: var(--accent-gold);">** Refrain · 副歌</div>
+          <p class="font-medium" style="color: var(--text-primary);">
+            ** Oh tidings of comfort and joy, Comfort and joy<br />
+            Oh tidings of comfort and joy
+          </p>
+        </div>
+
+        <!-- Verse 2 -->
+        <div class="flex gap-3">
+          <span class="font-display font-bold text-sm mt-1 shrink-0" style="color: var(--accent-gold);">2.</span>
+          <p>
+            From God our heav'nly Father a blessed angel came<br />
+            and unto certain shepherds brought tidings of the same;<br />
+            how that in Bethlehem was born the Son of God by name. <span class="font-bold" style="color: var(--accent-gold);">**</span>
+          </p>
+        </div>
+
+        <!-- Verse 3 -->
+        <div class="flex gap-3">
+          <span class="font-display font-bold text-sm mt-1 shrink-0" style="color: var(--accent-gold);">3.</span>
+          <p>
+            "Fear not," then said the angel, "Let nothing you affright;<br />
+            this day is born a Savior of a pure virgin bright,<br />
+            to free all those who trust in Him from Satan's pow'r and might." <span class="font-bold" style="color: var(--accent-gold);">**</span>
+          </p>
+        </div>
+
+        <!-- Verse 4 -->
+        <div class="flex gap-3">
+          <span class="font-display font-bold text-sm mt-1 shrink-0" style="color: var(--accent-gold);">4.</span>
+          <p>
+            Now to the Lord sing praises all you within this place,<br />
+            and with true love and brotherhood each other now embrace;<br />
+            this holy tide of Christmas doth bring redeeming grace. <span class="font-bold" style="color: var(--accent-gold);">**</span>
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         Song 4: Let There Be Peace on Earth
+         ====================================================================== -->
+    <article id="song-4" class="song-section song-card rounded-3xl p-5 sm:p-8">
+      <div class="flex items-center gap-3 mb-5 pb-4 border-b" style="border-color: var(--border-subtle);">
+        <span class="w-9 h-9 rounded-2xl flex items-center justify-center font-display font-bold text-base shrink-0" style="background: var(--accent-gold); color: #0e1a2b;">4</span>
+        <div>
+          <h2 class="font-display text-xl sm:text-2xl font-bold" style="color: var(--text-primary);">Let There Be Peace on Earth</h2>
+          <p class="text-xs font-serif-tc" style="color: var(--accent-gold);">願平安臨到大地</p>
+        </div>
+      </div>
+
+      <div class="lyric-body space-y-6">
+        <!-- Stanza 1 -->
+        <div class="flex gap-3">
+          <span class="font-display font-bold text-sm mt-1 shrink-0" style="color: var(--accent-gold);">1.</span>
+          <p>
+            Let there be peace on earth<br />
+            And let it begin with me<br />
+            Let there be peace on earth<br />
+            The peace that was meant to be<br />
+            With God as our Father<br />
+            Brothers all are we<br />
+            Let me walk with my brother<br />
+            In perfect harmony.
+          </p>
+        </div>
+
+        <!-- Stanza 2 -->
+        <div class="flex gap-3">
+          <span class="font-display font-bold text-sm mt-1 shrink-0" style="color: var(--accent-gold);">2.</span>
+          <p>
+            Let peace begin with me<br />
+            Let this be the moment now<br />
+            With every step I take<br />
+            Let this be my solemn vow<br />
+            To take each moment and live each moment<br />
+            In peace, eternally<br />
+            Let there be peace on earth<br />
+            And let it begin with me
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         Song 5: We Wish You a Merry Christmas
+         ====================================================================== -->
+    <article id="song-5" class="song-section song-card rounded-3xl p-5 sm:p-8">
+      <div class="flex items-center gap-3 mb-5 pb-4 border-b" style="border-color: var(--border-subtle);">
+        <span class="w-9 h-9 rounded-2xl flex items-center justify-center font-display font-bold text-base shrink-0" style="background: var(--accent-gold); color: #0e1a2b;">5</span>
+        <div>
+          <h2 class="font-display text-xl sm:text-2xl font-bold" style="color: var(--text-primary);">We Wish You a Merry Christmas</h2>
+          <p class="text-xs font-serif-tc" style="color: var(--accent-gold);">我祝你們聖誕快樂</p>
+        </div>
+      </div>
+
+      <div class="lyric-body space-y-5">
+        <!-- English -->
+        <div>
+          <div class="text-xs font-sans font-semibold tracking-widest uppercase mb-2" style="color: var(--accent-gold);">English</div>
+          <p>
+            We wish you a merry Christmas, (3)<br />
+            And a happy New Year.<br />
+            Good Tidings we bring, To you and your kin.<br />
+            We wish you a merry Christmas and a happy New Year.
+          </p>
+        </div>
+
+        <!-- Chinese -->
+        <div class="refrain-box rounded-2xl p-4 font-serif-tc">
+          <div class="text-xs font-sans font-semibold tracking-widest uppercase mb-2" style="color: var(--accent-gold);">中文</div>
+          <p>
+            我祝你們聖誕快樂 (3)<br />
+            並賀新年幸福<br />
+            因基督降生，大喜的訊息，<br />
+            我祝你們聖誕快樂，並賀新年幸福。
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         Section 6: Closing Reflection & Interactive Bethlehem Maze
+         ====================================================================== -->
+    <section id="song-6" class="song-section space-y-6">
+      <!-- Reflection Card -->
+      <article class="song-card rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden">
+        <div class="inline-flex items-center justify-center w-10 h-10 rounded-full mb-3" style="background: var(--bg-callout); color: var(--accent-gold);">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+        <h2 class="font-display text-xl sm:text-2xl font-bold mb-4" style="color: var(--accent-gold);">Christmas in Your Heart</h2>
+        <p class="lyric-body font-display italic leading-relaxed max-w-lg mx-auto" style="color: var(--text-primary);">
+          Christmas isn't Christmas till it happens in your heart.<br />
+          Somewhere deep inside you is where Christmas really starts;<br />
+          So give your heart to Jesus, you'll discover when you do,<br />
+          That it is Christmas, really Christmas for you.
+        </p>
+      </article>
+
+      <!-- Collapsible Interactive Mini-Game: Find the Way to Bethlehem -->
+      <div class="song-card rounded-3xl overflow-hidden">
+        <button id="mazeToggleBtn" type="button" class="w-full p-5 sm:p-6 flex items-center justify-between text-left gap-3" aria-expanded="false" aria-controls="mazePanel">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl" aria-hidden="true">🌟</span>
+            <div>
+              <h3 class="font-display text-lg font-bold" style="color: var(--text-primary);">Find the Way to Bethlehem</h3>
+              <p class="text-xs sm:text-sm" style="color: var(--text-muted);">小遊戲：帶領牧羊人穿過迷宮，尋找馬槽中的聖嬰</p>
+            </div>
+          </div>
+          <span id="mazeChevron" class="text-sm font-semibold px-3 py-1 rounded-full transition-transform duration-200" style="background: var(--bg-pill); color: var(--accent-gold);">展開 ▾</span>
+        </button>
+
+        <div id="mazePanel" class="hidden px-5 pb-6 sm:px-6 border-t" style="border-color: var(--border-subtle);">
+          <div class="pt-5 text-center">
+            <p class="text-xs sm:text-sm mb-4" style="color: var(--text-secondary);">
+              點擊方向鍵、相鄰路徑或使用鍵盤方向鍵，把牧羊人 (🐑) 帶到中心的聖嬰與伯利恆之星 (🌟)。
+            </p>
+
+            <!-- Maze Grid -->
+            <div id="mazeGrid" class="maze-grid mb-4" role="grid" aria-label="Bethlehem Maze"></div>
+
+            <!-- Victory Banner -->
+            <div id="mazeWinMsg" class="hidden refrain-box rounded-2xl p-4 mb-4 text-center">
+              <p class="font-display font-bold text-lg mb-1" style="color: var(--accent-gold);">✨ Glory to God in the Highest! ✨</p>
+              <p class="text-sm" style="color: var(--text-primary);">你成功找到了伯利恆的聖嬰耶穌！願主賜你滿滿的平安與喜樂。</p>
+            </div>
+
+            <!-- Touch D-Pad Controls -->
+            <div class="flex flex-col items-center gap-2 mb-4">
+              <button type="button" data-dir="up" class="maze-dir tool-btn w-12 h-11 rounded-xl text-base font-bold flex items-center justify-center" aria-label="Move up">▲</button>
+              <div class="flex items-center gap-2">
+                <button type="button" data-dir="left" class="maze-dir tool-btn w-12 h-11 rounded-xl text-base font-bold flex items-center justify-center" aria-label="Move left">◀</button>
+                <button id="mazeResetBtn" type="button" class="tool-btn w-12 h-11 rounded-xl text-xs font-semibold flex items-center justify-center" title="重新開始">重玩</button>
+                <button type="button" data-dir="right" class="maze-dir tool-btn w-12 h-11 rounded-xl text-base font-bold flex items-center justify-center" aria-label="Move right">▶</button>
+              </div>
+              <button type="button" data-dir="down" class="maze-dir tool-btn w-12 h-11 rounded-xl text-base font-bold flex items-center justify-center" aria-label="Move down">▼</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Footer
+         ====================================================================== -->
+    <footer class="pt-6 pb-8 text-center space-y-5">
+      <!-- Divider -->
+      <div class="flex items-center justify-center gap-3 max-w-xs mx-auto">
+        <div class="h-px flex-1" style="background: linear-gradient(90deg, transparent, var(--border-strong));"></div>
+        <span style="color: var(--accent-gold);">✦</span>
+        <div class="h-px flex-1" style="background: linear-gradient(90deg, var(--border-strong), transparent);"></div>
+      </div>
+
+      <!-- Holiday Wishes -->
+      <div class="space-y-1">
+        <p class="font-display text-lg sm:text-xl font-semibold" style="color: var(--accent-gold);">
+          Merry Christmas · Happy New Year
+        </p>
+        <p class="font-serif-tc text-base sm:text-lg font-medium" style="color: var(--text-primary);">
+          聖誕蒙福 · 新年進步
+        </p>
+      </div>
+
+      <!-- Church Details -->
+      <div class="text-sm space-y-0.5" style="color: var(--text-secondary);">
+        <p class="font-serif-tc font-semibold text-base" style="color: var(--text-primary);">聖公會靈風堂</p>
+        <p>沙田圓洲角路13號</p>
+      </div>
+
+      <!-- Back to Top Button -->
+      <div class="pt-2">
+        <a href="#top" class="tool-btn inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium">
+          <span>↑</span>
+          <span>回到頂部 · Back to Top</span>
+        </a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ========================================================================
+       JavaScript: Snowflakes, Theme, Font Size, Auto-Scroll, Scroll Spy & Maze
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. Gentle Falling Snowflakes
+         ---------------------------------------------------------------------- */
+      const snowContainer = document.getElementById('snowContainer');
+      const flakeCount = 24;
+      for (let i = 0; i < flakeCount; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'snowflake';
+        const size = (Math.random() * 3.5 + 2).toFixed(1);
+        flake.style.width = size + 'px';
+        flake.style.height = size + 'px';
+        flake.style.left = (Math.random() * 100).toFixed(2) + '%';
+        flake.style.animationDuration = (Math.random() * 12 + 12).toFixed(1) + 's';
+        flake.style.animationDelay = (-Math.random() * 18).toFixed(1) + 's';
+        snowContainer.appendChild(flake);
+      }
+
+      /* ----------------------------------------------------------------------
+         2. Theme Toggle (Candlelight Dark <-> Warm Parchment Light)
+         ---------------------------------------------------------------------- */
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeIcon = document.getElementById('themeIcon');
+
+      function applyTheme(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+        themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+        try {
+          localStorage.setItem('carol-theme', theme);
+        } catch (e) { /* ignore storage errors */ }
+      }
+
+      try {
+        const savedTheme = localStorage.getItem('carol-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          applyTheme(savedTheme);
+        }
+      } catch (e) { /* default dark */ }
+
+      themeToggleBtn.addEventListener('click', function () {
+        const current = htmlEl.getAttribute('data-theme');
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
+
+      /* ----------------------------------------------------------------------
+         3. Adjustable Lyric Text Size (A- / A+)
+         ---------------------------------------------------------------------- */
+      let lyricScale = 1;
+      const MIN_SCALE = 0.85;
+      const MAX_SCALE = 1.45;
+      const STEP_SCALE = 0.1;
+
+      function updateFontScale() {
+        htmlEl.style.setProperty('--lyric-scale', lyricScale.toFixed(2));
+      }
+
+      document.getElementById('fontUpBtn').addEventListener('click', function () {
+        if (lyricScale < MAX_SCALE) {
+          lyricScale = Math.min(MAX_SCALE, lyricScale + STEP_SCALE);
+          updateFontScale();
+        }
+      });
+
+      document.getElementById('fontDownBtn').addEventListener('click', function () {
+        if (lyricScale > MIN_SCALE) {
+          lyricScale = Math.max(MIN_SCALE, lyricScale - STEP_SCALE);
+          updateFontScale();
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         4. Gentle Hands-Free Auto-Scroll (Slow / Medium)
+         ---------------------------------------------------------------------- */
+      const autoScrollBtn = document.getElementById('autoScrollBtn');
+      const autoScrollIcon = document.getElementById('autoScrollIcon');
+      const autoScrollLabel = document.getElementById('autoScrollLabel');
+      const scrollSpeedBtn = document.getElementById('scrollSpeedBtn');
+
+      let isAutoScrolling = false;
+      let scrollSpeedMode = 'slow'; // 'slow' or 'medium'
+      let lastFrameTime = null;
+      let rafId = null;
+
+      function getPixelsPerSecond() {
+        return scrollSpeedMode === 'slow' ? 24 : 48;
+      }
+
+      function autoScrollStep(timestamp) {
+        if (!isAutoScrolling) return;
+        if (lastFrameTime !== null) {
+          const deltaSec = (timestamp - lastFrameTime) / 1000;
+          window.scrollBy(0, getPixelsPerSecond() * deltaSec);
+        }
+        lastFrameTime = timestamp;
+
+        // Stop automatically if reached bottom
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+          stopAutoScroll();
+          return;
+        }
+        rafId = requestAnimationFrame(autoScrollStep);
+      }
+
+      function startAutoScroll() {
+        isAutoScrolling = true;
+        lastFrameTime = null;
+        autoScrollBtn.classList.add('is-on');
+        autoScrollIcon.textContent = '⏸';
+        autoScrollLabel.textContent = 'Pause';
+        scrollSpeedBtn.classList.remove('hidden');
+        rafId = requestAnimationFrame(autoScrollStep);
+      }
+
+      function stopAutoScroll() {
+        isAutoScrolling = false;
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = null;
+        lastFrameTime = null;
+        autoScrollBtn.classList.remove('is-on');
+        autoScrollIcon.textContent = '▶';
+        autoScrollLabel.textContent = 'Auto';
+        scrollSpeedBtn.classList.add('hidden');
+      }
+
+      autoScrollBtn.addEventListener('click', function () {
+        if (isAutoScrolling) {
+          stopAutoScroll();
+        } else {
+          startAutoScroll();
+        }
+      });
+
+      scrollSpeedBtn.addEventListener('click', function () {
+        scrollSpeedMode = scrollSpeedMode === 'slow' ? 'medium' : 'slow';
+        scrollSpeedBtn.textContent = scrollSpeedMode === 'slow' ? '慢' : '中';
+      });
+
+      // Pause auto-scroll if user manually touches/wheels to take control
+      window.addEventListener('wheel', function () {
+        if (isAutoScrolling) stopAutoScroll();
+      }, { passive: true });
+
+      /* ----------------------------------------------------------------------
+         5. Reading Progress Bar & Active Song Pill Highlight (Scroll Spy)
+         ---------------------------------------------------------------------- */
+      const readingProgress = document.getElementById('readingProgress');
+      const songSections = Array.from(document.querySelectorAll('.song-section'));
+      const navPills = Array.from(document.querySelectorAll('#songNav .pill-btn'));
+      const songNav = document.getElementById('songNav');
+
+      function updateScrollUI() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        readingProgress.style.width = pct.toFixed(1) + '%';
+
+        // Determine active song section
+        let activeId = songSections[0].id;
+        const offset = 150;
+        for (let i = 0; i < songSections.length; i++) {
+          const rect = songSections[i].getBoundingClientRect();
+          if (rect.top <= offset) {
+            activeId = songSections[i].id;
+          }
+        }
+
+        navPills.forEach(function (pill) {
+          const isActive = pill.getAttribute('data-target') === activeId;
+          pill.classList.toggle('active', isActive);
+          if (isActive) {
+            // Gently keep active pill in view inside horizontal nav
+            const pillLeft = pill.offsetLeft;
+            const pillWidth = pill.offsetWidth;
+            const navWidth = songNav.offsetWidth;
+            const targetScroll = pillLeft - (navWidth / 2) + (pillWidth / 2);
+            songNav.scrollTo({ left: targetScroll, behavior: 'smooth' });
+          }
+        });
+      }
+
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      /* ----------------------------------------------------------------------
+         6. Interactive Mini-Game: Find the Way to Bethlehem (9x9 Maze)
+         ---------------------------------------------------------------------- */
+      const mazeToggleBtn = document.getElementById('mazeToggleBtn');
+      const mazePanel = document.getElementById('mazePanel');
+      const mazeChevron = document.getElementById('mazeChevron');
+      const mazeGridEl = document.getElementById('mazeGrid');
+      const mazeWinMsg = document.getElementById('mazeWinMsg');
+
+      // 0 = path, 1 = wall, 2 = goal (center manger & star)
+      const MAZE_MAP = [
+        [1, 1, 1, 1, 1, 1, 1, 1, 1],
+        [1, 0, 0, 0, 0, 0, 1, 0, 1],
+        [1, 0, 1, 1, 1, 0, 1, 0, 1],
+        [1, 0, 1, 0, 0, 0, 0, 0, 1],
+        [0, 0, 1, 0, 2, 1, 1, 0, 1],
+        [1, 0, 1, 1, 1, 1, 0, 0, 1],
+        [1, 0, 0, 0, 0, 0, 0, 1, 1],
+        [1, 1, 1, 0, 1, 0, 0, 0, 1],
+        [1, 1, 1, 1, 1, 1, 1, 1, 1]
+      ];
+
+      let playerPos = { r: 4, c: 0 };
+      let visitedSet = new Set(['4,0']);
+      let mazeSolved = false;
+
+      function renderMaze() {
+        mazeGridEl.innerHTML = '';
+        for (let r = 0; r < MAZE_MAP.length; r++) {
+          for (let c = 0; c < MAZE_MAP[r].length; c++) {
+            const val = MAZE_MAP[r][c];
+            const cell = document.createElement('div');
+            cell.className = 'maze-cell';
+
+            if (val === 1) {
+              cell.classList.add('wall');
+            } else {
+              cell.classList.add('path');
+              if (visitedSet.has(r + ',' + c)) {
+                cell.classList.add('visited');
+              }
+              if (val === 2) {
+                cell.classList.add('goal');
+              }
+
+              // Allow tapping an adjacent cell to move
+              cell.addEventListener('click', function () {
+                const dr = r - playerPos.r;
+                const dc = c - playerPos.c;
+                if (Math.abs(dr) + Math.abs(dc) === 1) {
+                  movePlayer(dr, dc);
+                }
+              });
+            }
+
+            if (playerPos.r === r && playerPos.c === c) {
+              cell.textContent = mazeSolved ? '🎉' : '🐑';
+            } else if (val === 2) {
+              cell.textContent = '🌟';
+            }
+
+            mazeGridEl.appendChild(cell);
+          }
+        }
+      }
+
+      function movePlayer(dr, dc) {
+        if (mazeSolved) return;
+        const nr = playerPos.r + dr;
+        const nc = playerPos.c + dc;
+        if (nr < 0 || nr >= MAZE_MAP.length || nc < 0 || nc >= MAZE_MAP[0].length) return;
+        if (MAZE_MAP[nr][nc] === 1) return;
+
+        playerPos = { r: nr, c: nc };
+        visitedSet.add(nr + ',' + nc);
+
+        if (MAZE_MAP[nr][nc] === 2) {
+          mazeSolved = true;
+          mazeWinMsg.classList.remove('hidden');
+        }
+        renderMaze();
+      }
+
+      function resetMaze() {
+        playerPos = { r: 4, c: 0 };
+        visitedSet = new Set(['4,0']);
+        mazeSolved = false;
+        mazeWinMsg.classList.add('hidden');
+        renderMaze();
+      }
+
+      mazeToggleBtn.addEventListener('click', function () {
+        const isHidden = mazePanel.classList.toggle('hidden');
+        mazeToggleBtn.setAttribute('aria-expanded', String(!isHidden));
+        mazeChevron.textContent = isHidden ? '展開 ▾' : '收起 ▴';
+      });
+
+      document.querySelectorAll('.maze-dir').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const dir = btn.getAttribute('data-dir');
+          if (dir === 'up') movePlayer(-1, 0);
+          if (dir === 'down') movePlayer(1, 0);
+          if (dir === 'left') movePlayer(0, -1);
+          if (dir === 'right') movePlayer(0, 1);
+        });
+      });
+
+      document.getElementById('mazeResetBtn').addEventListener('click', resetMaze);
+
+      // Keyboard arrow support when maze is open
+      window.addEventListener('keydown', function (e) {
+        if (mazePanel.classList.contains('hidden')) return;
+        if (e.key === 'ArrowUp') { e.preventDefault(); movePlayer(-1, 0); }
+        if (e.key === 'ArrowDown') { e.preventDefault(); movePlayer(1, 0); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); movePlayer(0, -1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); movePlayer(0, 1); }
+      });
+
+      renderMaze();
+    })();
+  </script>
+</body>
+</html>
