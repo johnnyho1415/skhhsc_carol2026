@@ -40,7 +40,7 @@
 
       --map-frame-bg: #f5ecdc;
       --lyric-scale: 1;
-      --lyric-base: 1.08rem;
+      --lyric-base: clamp(1.05rem, calc((100vw - 92px) / 13.8), 2rem);
       --lyric-base-en: 1.38rem;
     }
 
@@ -89,6 +89,24 @@
       font-size: calc(var(--lyric-base) * var(--lyric-scale));
       line-height: 1.92;
       transition: font-size 0.18s ease;
+    }
+
+    /* Larger auto-fitted Chinese lyrics using card inline width when supported */
+    .lyric-body.font-serif-tc,
+    .lyric-body .font-serif-tc {
+      font-size: calc(var(--lyric-base) * var(--lyric-scale));
+      line-height: 1.78;
+    }
+
+    @supports (width: 1cqi) {
+      .song-card {
+        container-type: inline-size;
+      }
+
+      .song-card .lyric-body.font-serif-tc,
+      .song-card .lyric-body .font-serif-tc {
+        font-size: calc(clamp(1.05rem, calc((100cqi - 32px) / 13.8), 2rem) * var(--lyric-scale));
+      }
     }
 
     /* Larger sizing for English lyrics to balance Cormorant Garamond x-height */
@@ -295,7 +313,7 @@
       z-index: 1;
       max-width: 720px;
       margin: 0 auto;
-      padding: 108px 16px 56px;
+      padding: 108px 12px 56px;
       display: flex;
       flex-direction: column;
       gap: 28px;
@@ -305,7 +323,7 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: 24px;
-      padding: 24px 20px;
+      padding: 22px 16px;
       box-shadow: var(--shadow-card);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
@@ -315,6 +333,10 @@
     }
 
     @media (min-width: 640px) {
+      .main-container {
+        padding: 108px 16px 56px;
+      }
+
       .song-card {
         padding: 34px 36px;
       }
@@ -352,7 +374,7 @@
 
     .hero-church-name {
       margin: 0 0 8px;
-      font-size: 1.05rem;
+      font-size: clamp(1.12rem, 3.6vw, 1.4rem);
       font-weight: 600;
       letter-spacing: 0.14em;
       color: var(--accent-gold);
@@ -360,7 +382,7 @@
 
     .hero-title {
       margin: 0 0 14px;
-      font-size: clamp(2rem, 6vw, 2.9rem);
+      font-size: clamp(2.15rem, 8.2vw, 3.25rem);
       line-height: 1.2;
       letter-spacing: 0.08em;
       color: var(--text-primary);
@@ -443,7 +465,7 @@
 
     .song-title {
       margin: 0;
-      font-size: clamp(1.3rem, 3.8vw, 1.65rem);
+      font-size: clamp(1.5rem, 5.6vw, 2.2rem);
       line-height: 1.25;
       color: var(--text-primary);
     }
@@ -454,7 +476,7 @@
 
     .song-subtitle {
       margin: 2px 0 0;
-      font-size: 0.88rem;
+      font-size: clamp(1rem, 3.4vw, 1.22rem);
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--accent-gold);
@@ -468,8 +490,15 @@
 
     .verse-row {
       display: flex;
-      gap: 12px;
+      align-items: baseline;
+      gap: 8px;
       margin-bottom: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .verse-row {
+        gap: 12px;
+      }
     }
 
     .verse-row:last-child {
@@ -480,7 +509,6 @@
       font-weight: 700;
       color: var(--accent-gold);
       font-size: 0.9rem;
-      margin-top: 0.22rem;
       flex-shrink: 0;
       min-width: 18px;
     }
@@ -492,9 +520,9 @@
 
     .chorus-tag {
       display: inline-block;
-      font-size: 0.76rem;
+      font-size: clamp(0.82rem, 2.4vw, 0.95rem);
       font-weight: 600;
-      padding: 1px 7px;
+      padding: 2px 9px;
       border-radius: 6px;
       background: var(--bg-callout);
       color: var(--accent-gold);
@@ -511,224 +539,26 @@
       background: var(--bg-callout);
       border-left: 3px solid var(--border-strong);
       border-radius: 10px;
-      padding: 12px 16px;
+      padding: 12px 12px;
       margin: 14px 0 20px;
     }
 
-    .refrain-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent-gold);
-      margin-bottom: 4px;
+    @media (min-width: 640px) {
+      .refrain-box {
+        padding: 14px 18px;
+      }
     }
-
-    .refrain-text {
-      margin: 0;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    /* Calligraphic Interludes */
-    .interlude {
-      text-align: center;
-      padding: 14px 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .interlude-rule {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      width: 100%;
-      max-width: 300px;
-      margin-bottom: 10px;
-    }
-
-    .interlude-line-l {
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--accent-gold));
-    }
-
-    .interlude-line-r {
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, var(--accent-gold), transparent);
-    }
-
-    .interlude-quote {
-      margin: 0;
-      font-size: clamp(1.7rem, 5.2vw, 2.35rem);
-      font-style: italic;
-      color: var(--accent-gold-bright);
-      letter-spacing: 0.02em;
-    }
-
-    /* Reflection Card */
-    .reflection-card {
-      text-align: center;
-    }
-
-    .reflection-quote {
-      margin: 12px auto 18px;
-      max-width: 560px;
-      font-style: italic;
-      color: var(--text-primary);
-    }
-
-    /* Outline Art Holiday Greeting */
-    .outline-greeting-wrap {
-      width: 100%;
-      max-width: 540px;
-      margin: 0 auto 10px;
-    }
-
-    .outline-greeting-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-      overflow: visible;
-    }
-
-    /* Location & Embedded Google Map */
-    .location-card {
-      text-align: center;
-    }
-
-    .address-block {
-      margin: 10px 0 6px;
-    }
-
     .address-name {
       margin: 0 0 4px;
-      font-size: 1.35rem;
+      font-size: clamp(1.42rem, 4.8vw, 1.8rem);
       font-weight: 700;
       color: var(--text-primary);
     }
 
     .address-line {
       margin: 0;
-      font-size: 1rem;
+      font-size: clamp(1.08rem, 3.6vw, 1.3rem);
       color: var(--text-secondary);
-    }
-
-    .map-embed-wrap {
-      width: 100%;
-      max-width: 600px;
-      margin: 18px auto 0;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1.5px solid var(--border-strong);
-      background: var(--map-frame-bg);
-      box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
-      aspect-ratio: 4 / 3;
-      min-height: 300px;
-    }
-
-    .map-embed-wrap iframe {
-      width: 100%;
-      height: 100%;
-      display: block;
-      border: 0;
-    }
-
-    /* Connect with Us Section */
-    .connect-section {
-      margin-top: 26px;
-      padding-top: 22px;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .connect-heading {
-      margin: 0 0 16px;
-      font-size: 1.08rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: var(--accent-gold);
-    }
-
-    .connect-grid {
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .connect-card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      width: 104px;
-      padding: 12px 8px;
-      border-radius: 16px;
-      text-decoration: none;
-      color: var(--text-primary);
-      background: var(--bg-pill);
-      border: 1px solid var(--border-subtle);
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .connect-card:hover,
-    .connect-card:focus-visible {
-      transform: translateY(-4px);
-      border-color: var(--accent-gold);
-      box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.35);
-      outline: none;
-    }
-
-    .connect-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
-      display: block;
-      flex-shrink: 0;
-    }
-
-    .connect-church-logo {
-      width: 54px;
-      height: 54px;
-      padding: 4px;
-      background: #ffffff;
-      border-radius: 14px;
-      object-fit: contain;
-      display: block;
-      border: 1px solid rgba(230, 193, 122, 0.45);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
-    }
-
-    .connect-label {
-      font-size: 0.86rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      white-space: nowrap;
-    }
-
-    .star-pulse {
-      animation: gentlePulse 3s ease-in-out infinite;
-    }
-
-    @keyframes gentlePulse {
-      0%, 100% {
-        opacity: 1;
-        transform: scale(1);
-      }
-      50% {
-        opacity: 0.72;
-        transform: scale(1.1);
-      }
-    }
-
-    .footer-bottom {
-      text-align: center;
-      padding: 8px 0 24px;
-      color: var(--text-muted);
-      font-size: 0.82rem;
     }
   </style>
 </head>
@@ -773,78 +603,78 @@
     </div>
   </header>
 
-  <main id="top" class="main-container">
-
-    <!-- Hero / Opening Banner -->
-    <section class="song-card hero-card">
-      <div class="hero-glow" aria-hidden="true"></div>
-
-      <img src="./SKHHSC_logo.jpg" onerror="this.onerror=null; this.src='https://johnnyho1415.github.io/skhhsc_carol2026/SKHHSC_logo.jpg';" alt="香港聖公會靈風堂標誌" class="church-logo">
-
-      <p class="hero-church-name font-serif-tc">香港聖公會靈風堂</p>
-      <h1 class="hero-title font-serif-tc">聖誕佳音獻一城</h1>
-
-      <div class="hero-divider" aria-hidden="true">
-        <span class="hero-divider-line"></span>
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" class="star-pulse">
-          <path d="M12 2L14.3 9.2L22 12L14.3 14.8L12 22L9.7 14.8L2 12L9.7 9.2L12 2Z" />
-        </svg>
-        <span class="hero-divider-line"></span>
-      </div>
-    </section>
-
-    <!-- Song 1: 齊來崇拜歌 -->
-    <article id="song-1" class="song-section song-card">
+    .connect-label {
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+/* ... existing code ... -->
+    <!-- Song 3: God Rest Ye Merry, Gentlemen -->
+    <article id="song-3" class="song-section song-card">
       <div class="song-header">
-        <div class="song-num">1</div>
+        <div class="song-num">3</div>
         <div>
-          <h2 class="song-title font-serif-tc">齊來崇拜歌</h2>
-          <p class="song-subtitle song-subtitle-en">O Come, All Ye Faithful</p>
+          <h2 class="song-title font-display">God Rest Ye Merry, Gentlemen</h2>
+          <p class="song-subtitle">報佳音</p>
         </div>
       </div>
 
-      <div class="lyric-body font-serif-tc">
+      <div class="lyric-body font-cormorant">
         <div class="verse-row">
           <span class="verse-num">1.</span>
           <p class="verse-text">
-            齊來，宗主信徒，快樂又歡欣，<br />
-            齊來，一齊來，大家上伯利恆；<br />
-            來朝見聖嬰，天使王早已降生；
+            God rest ye merry gentlemen,<br />
+            Let nothing you dismay,<br />
+            Remember Christ our Savior<br />
+            Was born on Christmas Day,<br />
+            To save us all from Satan's pow'r<br />
+            When we were gone astray.
           </p>
         </div>
 
         <div class="refrain-box">
-          <div class="refrain-label">副歌 Refrain</div>
-          <p class="refrain-text">齊來虔誠同崇拜（3）主基督。</p>
+          <div class="refrain-label">Refrain **</div>
+          <p class="refrain-text">
+            Oh tidings of comfort and joy,<br />
+            Comfort and joy,<br />
+            Oh tidings of comfort and joy.
+          </p>
         </div>
 
         <div class="verse-row">
           <span class="verse-num">2.</span>
           <p class="verse-text">
-            由上主的上主，光明的光明，<br />
-            虛心並不嫌童貞女胎中生，<br />
-            真主的真主，是生成，非造成；<br />
-            <span class="chorus-tag chorus-tag-line">副歌</span>
+            From God our heav'nly<br />
+            Father a blessed angel came,<br />
+            and unto certain shepherds<br />
+            brought tidings of the same;<br />
+            how that in Bethlehem was born<br />
+            the Son of God by name. <span class="chorus-tag">**</span>
           </p>
         </div>
 
         <div class="verse-row">
           <span class="verse-num">3.</span>
           <p class="verse-text">
-            天使結成樂隊，歡然同歌唱，<br />
-            光明眾天軍，來高聲同讚揚：<br />
-            至高的處所，榮耀歸與君王；<br />
-            <span class="chorus-tag chorus-tag-line">副歌</span>
+            "Fear not," then said the angel,<br />
+            "Let nothing you affright;<br />
+            this day is born a Savior<br />
+            of a pure virgin bright,<br />
+            to free all those who trust in Him<br />
+            from Satan's pow'r and might." <span class="chorus-tag">**</span>
           </p>
         </div>
 
         <div class="verse-row">
           <span class="verse-num">4.</span>
           <p class="verse-text">
-            救主生於今晨，我眾來歡迎；<br />
-            天人諸榮耀，完全歸主一身；<br />
-            大哉父真道，藉肉體，來顯明；<br />
-            <span class="chorus-tag chorus-tag-line">副歌</span>
+            Now to the Lord sing praises<br />
+            all you within this place,<br />
+            and with true love and brotherhood<br />
+            each other now embrace;<br />
+            this holy tide of Christmas<br />
+            doth bring redeeming grace. <span class="chorus-tag">**</span>
           </p>
         </div>
       </div>
@@ -1107,7 +937,7 @@
             <text x="320" y="150" text-anchor="middle" fill="none" stroke="#8c5e24" stroke-width="1.45" stroke-linejoin="round" style="font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif; font-size: 44px; font-weight: 700; letter-spacing: 2.8px;">Happy New Year</text>
           </svg>
         </div>
-        <p class="font-serif-tc" style="margin: 0; font-size: 1.08rem; color: var(--text-primary);">
+        <p class="font-serif-tc" style="margin: 0; font-size: clamp(1.18rem, 4.2vw, 1.5rem); color: var(--text-primary);">
           聖誕蒙福 · 新年進步
         </p>
       </div>
